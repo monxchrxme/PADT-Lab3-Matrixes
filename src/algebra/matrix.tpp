@@ -1,5 +1,5 @@
 #pragma once
-#include "../types/math.hpp"
+#include "types/math.hpp"
 #include "vector.hpp"
 
 // auxiliary private methods (DRY)

@@ -1,7 +1,7 @@
 #include <gtest/gtest.h>
-#include "../src/algebra/triangular_matrix.hpp"
-#include "../src/algebra/square_matrix.hpp"
-#include "../src/types/complex.hpp"
+#include "algebra/triangular_matrix.hpp"
+#include "algebra/square_matrix.hpp"
+#include "types/complex.hpp"
 #include <stdexcept>
 #include <cmath>
 

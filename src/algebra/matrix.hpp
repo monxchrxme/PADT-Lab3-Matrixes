@@ -1,8 +1,8 @@
 #pragma once
 
 #include "imatrix.hpp"
-#include "../lab2/memory/dynamic_array.hpp"
-#include "../lab2/types/exceptions.hpp"
+#include "memory/dynamic_array.hpp"
+#include "types/exceptions.hpp"
 
 // Forward Declaration
 template <typename T> class Vector;

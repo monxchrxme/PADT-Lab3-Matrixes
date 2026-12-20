@@ -1,8 +1,8 @@
 #include <gtest/gtest.h>
-#include "../src/algebra/diagonal_matrix.hpp"
-#include "../src/algebra/square_matrix.hpp"
-#include "../src/algebra/vector.hpp"
-#include "../src/types/complex.hpp"
+#include "algebra/diagonal_matrix.hpp"
+#include "algebra/square_matrix.hpp"
+#include "algebra/vector.hpp"
+#include "types/complex.hpp"
 #include <stdexcept>
 #include <cmath>
 

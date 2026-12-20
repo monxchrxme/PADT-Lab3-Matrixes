@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../types/math.hpp"
+#include "types/math.hpp"
 #include "vector.hpp"
 
 // Constructors

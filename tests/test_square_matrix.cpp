@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
-#include "../src/algebra/square_matrix.hpp"
-#include "../src/types/complex.hpp"
+#include "algebra/square_matrix.hpp"
+#include "types/complex.hpp"
 #include <stdexcept>
 
 // Constructor Testing

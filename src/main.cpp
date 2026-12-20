@@ -7,8 +7,7 @@
 #include <chrono>
 #include <type_traits> 
 
-//#include "lab2/sequences/array_sequence.hpp"
-#include "lab2/sequences/mutable_array_sequence.hpp"
+#include "sequences/mutable_array_sequence.hpp"
 
 #include "algebra/imatrix.hpp"
 #include "algebra/matrix.hpp"

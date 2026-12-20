@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include "../src/algebra/system_of_equations.hpp"
+#include "algebra/system_of_equations.hpp"
 #include <stdexcept>
 
 // 2x + y = 5

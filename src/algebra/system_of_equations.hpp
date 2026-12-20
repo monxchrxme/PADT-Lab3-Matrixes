@@ -3,8 +3,8 @@
 #include "square_matrix.hpp"
 #include "triangular_matrix.hpp"
 #include "vector.hpp"
-#include "../lab2/memory/dynamic_array.hpp"
-#include "../types/math.hpp"
+#include "memory/dynamic_array.hpp"
+#include "types/math.hpp"
 
 template <typename T>
 class SystemOfEquations {

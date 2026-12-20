@@ -1,7 +1,7 @@
 #pragma once
 
 #include "matrix.hpp"
-#include "../types/math.hpp"
+#include "types/math.hpp"
 
 template <typename T>
 class SquareMatrix : public Matrix<T> {

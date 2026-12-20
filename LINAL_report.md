@@ -5,7 +5,7 @@
 
 **Группа:** Б25-527
 
-[**Ссылка на репозиторий GitHub**](https://github.com/monxchrxme/Sem2-Lab3-Matrixes)
+[**Ссылка на репозиторий GitHub**](https://github.com/monxchrxme/PADT-Lab3-Matrixes)
 
 ## 1. Постановка задачи
 

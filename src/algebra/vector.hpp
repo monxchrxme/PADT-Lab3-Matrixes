@@ -1,8 +1,8 @@
 #pragma once
 
-#include "../lab2/memory/dynamic_array.hpp"
-#include "../lab2/types/exceptions.hpp"
-#include "../types/math.hpp"
+#include "memory/dynamic_array.hpp"
+#include "types/exceptions.hpp"
+#include "types/math.hpp"
 
 template <typename T>
 class Vector {

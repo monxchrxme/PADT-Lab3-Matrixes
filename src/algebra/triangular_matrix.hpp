@@ -2,8 +2,8 @@
 
 #include "imatrix.hpp"
 #include "square_matrix.hpp"
-#include "../lab2/memory/dynamic_array.hpp"
-#include "../lab2/types/exceptions.hpp"
+#include "memory/dynamic_array.hpp"
+#include "types/exceptions.hpp"
 #include <stdexcept>
 
 // Forward Declaration

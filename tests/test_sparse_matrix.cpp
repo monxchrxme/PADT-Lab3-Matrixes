@@ -1,7 +1,7 @@
 #include <gtest/gtest.h>
-#include "../src/algebra/sparse_matrix.hpp"
-#include "../src/types/complex.hpp" 
-#include "../src/algebra/vector.hpp"
+#include "algebra/sparse_matrix.hpp"
+#include "types/complex.hpp"
+#include "algebra/vector.hpp"
 
 TEST(SparseMatrixTest, InitializationAndDimensions) {
     SparseMatrix<double> m(5, 10);

@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include "../src/types/complex.hpp"
+#include "types/complex.hpp"
 #include <stdexcept>
 
 TEST(ComplexTest, Constructors) {

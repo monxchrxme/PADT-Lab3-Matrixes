@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
-#include "../src/algebra/matrix.hpp"
-#include "../src/types/complex.hpp"
+#include "algebra/matrix.hpp"
+#include "types/complex.hpp"
 #include <stdexcept>
 
 // Testing Constructors and Access

@@ -1,8 +1,8 @@
 #pragma once 
 
 #include "imatrix.hpp"
-#include "../lab2/memory/dynamic_array.hpp"
-#include "../types/math.hpp" 
+#include "memory/dynamic_array.hpp"
+#include "types/math.hpp"
 #include <stdexcept>
 #include <cmath>
 

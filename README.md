@@ -1,44 +1,68 @@
-# Полиморфные абстрактные типы данных (Лабораторная работа №3 - Matrixies)
+# Полиморфные абстрактные типы данных (Лабораторная работа №3 — Матрицы)
 
 ## Сборка и запуск
 
-Проект использует систему сборки CMake. Все команды выполняются из корневой директории проекта
+Нужны CMake 3.20 или новее, Git и компилятор с поддержкой C++23. На macOS подойдут Xcode Command Line Tools, на Linux — GCC или Clang, на Windows — Visual Studio с компонентами C++. При первой конфигурации CMake загрузит с GitHub [Lab2](https://github.com/monxchrxme/PADT-Lab2-Sequences) по закреплённому хешу коммита и GoogleTest 1.14.0 для тестов.
 
-**1. Конфигурация и сборка проекта**
-```bash
-cmake -B build             # Конфигурация (выполняется единожды или при изменении CMakeLists.txt)
-cmake --build build        # Компиляция проекта
-```
-2. Запустить только исполняемую программу (интерфейс):
-```
-./build/src/Lab3_app       # Запуск основного исполняемого файла
+Выполните из корня репозитория в терминале или PowerShell. После смены ОС или компилятора используйте новый каталог сборки.
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release --parallel
 ```
 
-3. Запуск и фильтрация тестов
-```bash
-cd build && ctest --output-on-failure                         # Запуск всех тестов с выводом ошибок
-./build/tests/run_tests --gtest_filter="SquareMatrixTest*"    # Запуск конкретного набора тестов (Google Test)
+| Генератор | Запуск |
+| --- | --- |
+| Makefiles или Ninja на macOS и Linux | `./build/src/Lab3_app` |
+| Xcode | `./build/src/Release/Lab3_app` |
+| Visual Studio | `.\build\src\Release\Lab3_app.exe` |
+| Ninja на Windows | `.\build\src\Lab3_app.exe` |
+
+В первом меню введите `1` для вещественных чисел, `2` для комплексных или `0` для выхода.
+
+## Тесты
+
+Первая команда запускает все тесты, вторая — только проверки квадратных матриц.
+
+```sh
+ctest --test-dir build -C Release --output-on-failure
+ctest --test-dir build -C Release -R SquareMatrixTest --output-on-failure
+```
+
+Для сборки без тестов и загрузки GoogleTest добавьте `-DBUILD_TESTING=OFF` к команде конфигурации. Чтобы использовать локальную копию Lab2, укажите `-DFETCHCONTENT_SOURCE_DIR_PADT_LAB2=/путь/к/Lab2` с абсолютным путём к корню её репозитория.
+
+## Подключение как библиотеки
+
+В `CMakeLists.txt` своего проекта после `project(... LANGUAGES CXX)` добавьте следующий фрагмент. Для воспроизводимой сборки замените `main` полным хешем нужного коммита.
+
+```cmake
+include(FetchContent)
+FetchContent_Declare(padt_lab3
+    GIT_REPOSITORY https://github.com/monxchrxme/PADT-Lab3-Matrixes.git
+    GIT_TAG main
+)
+FetchContent_MakeAvailable(padt_lab3)
+
+add_executable(my_app main.cpp)
+target_link_libraries(my_app PRIVATE PADT::Matrices)
+```
+
+Цель `PADT::Matrices` передаёт потребителю пути к заголовкам, требование C++23 и зависимость от `PADT::Sequences`. Если родительский проект уже создал цель `PADT::Sequences`, Lab3 использует её. При вложенном подключении приложения и тесты обеих лабораторных не собираются.
+
+Пример `main.cpp`
+
+```cpp
+#include <algebra/matrix.hpp>
+
+int main() {
+    Matrix<int> a(2, 2, 3);
+    return (a + a).get(0, 0) == 6 ? 0 : 1;
+}
 ```
 
 ## Структура проекта
 ```
 ├── src/
-│   ├── lab_2/
-│   │   ├── interfaces/
-│   │   │   ├── icollection.hpp
-│   │   │   ├── ienumerable.hpp
-│   │   │   ├── ienumerator.hpp
-│   │   │   ├── isequence_builder.hpp
-│   │   │   └── sequence.hpp / .tpp
-│   │   ├── memory/
-│   │   │   └── dynamic_array.hpp / .tpp
-│   │   ├── sequences/
-│   │   │   ├── array_sequence.hpp / .tpp
-│   │   │   ├── mutable_array_sequence.hpp
-│   │   │   └── immutable_array_sequence.hpp
-│   │   └── types/
-│   │       ├── exceptions.hpp
-│   │       └── option.hpp
 │   ├── algebra/
 │   │   ├── imatrix.hpp
 │   │   ├── diagonal_matrix.hpp / .tpp
@@ -57,12 +81,12 @@ cd build && ctest --output-on-failure                         # Запуск в�
 ├── tests/
 │   ├── CMakeLists.txt
 │   ├── test_diagonal_matrix.cpp
-│   ├── test_dynamic_array.cpp
+│   ├── test_complex.cpp
 │   ├── test_matrix.cpp
 │   ├── test_sparse_matrix.cpp
 │   ├── test_square_matrix.cpp
 │   ├── test_triangular_matrix.cpp
-│   ├── test_sparse_matrix.cpp 
+│   ├── test_system_of_equations.cpp
 │   └── test_vector.cpp
 ├── .gitignore
 ├── CMakeLists.txt
